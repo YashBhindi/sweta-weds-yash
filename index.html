@@ -343,6 +343,7 @@ mi.addEventListener("click",()=>{if(n>1){n--;upd()}});pl.addEventListener("click
 f.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener("change",()=>{document.getElementById("cntWrap").style.display=f.att.value==="yes"?"":"none"}));
 const SHEET_URL=""; /* paste the Google Apps Script web app URL here */
 const st=document.getElementById("status");
+try{const prev=localStorage.getItem("rsvp-done");if(prev){st.textContent=`Your RSVP is already saved, ${prev}. Sending again will update it.`;document.getElementById("nm").value=prev}}catch(err){}
 f.addEventListener("submit",async e=>{e.preventDefault();const nm=document.getElementById("nm").value.trim();if(!nm){document.getElementById("nm").focus();return}
  const yes=f.att.value==="yes";const btn=f.querySelector('button[type=submit]');
  const m=yes?`Namaste! This is ${nm}.\nWe will be there for Sweta & Yash's wedding in Gir, ${n} ${n>1?"guests":"guest"} in total.\nSee you in the wild!`:`Namaste! This is ${nm}.\nSorry, we won't be able to make it to Sweta & Yash's wedding, but our blessings are with you both!`;

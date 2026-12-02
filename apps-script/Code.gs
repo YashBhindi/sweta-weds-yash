@@ -31,6 +31,18 @@ function doPost(e) {
     if (isNaN(guests) || attending === "No") guests = 0;
     guests = Math.max(0, Math.min(4, guests));
     if (!name) return ContentService.createTextOutput("missing name");
+    // same name again (ignoring case and extra spaces) updates that guest's row
+    const key = name.toLowerCase().replace(/\s+/g, " ").trim();
+    const last = sh.getLastRow();
+    if (last > 1) {
+      const names = sh.getRange(2, 2, last - 1, 1).getValues();
+      for (let i = 0; i < names.length; i++) {
+        if (String(names[i][0]).toLowerCase().replace(/\s+/g, " ").trim() === key) {
+          sh.getRange(i + 2, 1, 1, 4).setValues([[new Date(), name, attending, guests]]);
+          return ContentService.createTextOutput("updated");
+        }
+      }
+    }
     sh.appendRow([new Date(), name, attending, guests]);
     return ContentService.createTextOutput("ok");
   } finally {
