@@ -257,9 +257,10 @@ body{font-size:16px}
       <div><label>Will you join us?</label><div class="choice">
         <label><input type="radio" name="att" value="yes" checked> Yes, count us in!</label>
         <label><input type="radio" name="att" value="no"> Sorry, can't make it</label></div></div>
-      <div id="cntWrap"><label for="ppl">Number of guests (up to 4)</label><div class="stepper"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
-      <button class="btn" type="submit">Prepare my RSVP</button>
-      <div id="out"><p id="msg"></p><div class="row"><a class="btn" id="wa" href="#">Send on WhatsApp</a><button class="btn ghost" type="button" id="cp">Copy message</button></div></div>
+      <div id="cntWrap"><label for="ppl">Number of guests</label><div class="stepper"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
+      <button class="btn" type="submit">Send my RSVP</button>
+      <p id="status" role="status" style="text-align:center;color:var(--gold);margin:4px 0 0"></p>
+      <div id="out"><p style="font-size:14px;color:var(--soft);margin:0 0 6px">You can also send this message to us on WhatsApp:</p><p id="msg"></p><div class="row"><a class="btn" id="wa" href="#">Send on WhatsApp</a><button class="btn ghost" type="button" id="cp">Copy message</button></div></div>
     </form>
   </div>
 </section>
@@ -340,9 +341,18 @@ const f=document.getElementById("f"),ppl=document.getElementById("ppl"),mi=docum
 let n=2;const upd=()=>{ppl.textContent=n;mi.disabled=n<=1;pl.disabled=n>=4};upd();
 mi.addEventListener("click",()=>{if(n>1){n--;upd()}});pl.addEventListener("click",()=>{if(n<4){n++;upd()}});
 f.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener("change",()=>{document.getElementById("cntWrap").style.display=f.att.value==="yes"?"":"none"}));
-f.addEventListener("submit",e=>{e.preventDefault();const nm=document.getElementById("nm").value.trim();if(!nm)return;
- const m=f.att.value==="yes"?`Namaste! This is ${nm}.\nWe will be there for Sweta & Yash's wedding in Gir, ${n} ${n>1?"guests":"guest"} in total.\nSee you in the wild!`:`Namaste! This is ${nm}.\nSorry, we won't be able to make it to Sweta & Yash's wedding, but our blessings are with you both!`;
- document.getElementById("msg").textContent=m;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(m);document.getElementById("out").style.display="block"});
+const SHEET_URL=""; /* paste the Google Apps Script web app URL here */
+const st=document.getElementById("status");
+f.addEventListener("submit",async e=>{e.preventDefault();const nm=document.getElementById("nm").value.trim();if(!nm){document.getElementById("nm").focus();return}
+ const yes=f.att.value==="yes";const btn=f.querySelector('button[type=submit]');
+ const m=yes?`Namaste! This is ${nm}.\nWe will be there for Sweta & Yash's wedding in Gir, ${n} ${n>1?"guests":"guest"} in total.\nSee you in the wild!`:`Namaste! This is ${nm}.\nSorry, we won't be able to make it to Sweta & Yash's wedding, but our blessings are with you both!`;
+ document.getElementById("msg").textContent=m;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(m);
+ if(SHEET_URL){btn.disabled=true;btn.textContent="Sending...";
+  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:nm,attending:yes?"Yes":"No",guests:yes?String(n):"0"})});
+   st.textContent=yes?`Thank you, ${nm}! Your RSVP for ${n} ${n>1?"guests":"guest"} is saved.`:`Thank you, ${nm}. We will miss you!`;btn.textContent="RSVP sent ✓";
+   try{localStorage.setItem("rsvp-done",nm)}catch(err){}}
+  catch(err){st.textContent="Could not save right now. Please send it on WhatsApp instead.";btn.disabled=false;btn.textContent="Try again"}}
+ document.getElementById("out").style.display="block"});
 document.getElementById("cp").addEventListener("click",async()=>{const b=document.getElementById("cp");try{await navigator.clipboard.writeText(document.getElementById("msg").textContent);b.textContent="Copied!"}catch(err){b.textContent="Select and copy the text above"}});
 }
 </script>
