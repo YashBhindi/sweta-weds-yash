@@ -254,6 +254,7 @@ body{font-size:16px}
     <p class="lead">Let us know if you can make it, and send your RSVP to us on WhatsApp.</p>
     <form id="f">
       <div><label for="nm">Your name</label><input id="nm" required autocomplete="name"></div>
+      <div><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required><small style="display:block;color:var(--soft);font-size:13px;margin-top:4px">Already replied? Use the same number to update your RSVP.</small></div>
       <div><label>Will you join us?</label><div class="choice">
         <label><input type="radio" name="att" value="yes" checked> Yes, count us in!</label>
         <label><input type="radio" name="att" value="no"> Sorry, can't make it</label></div></div>
@@ -343,15 +344,18 @@ mi.addEventListener("click",()=>{if(n>1){n--;upd()}});pl.addEventListener("click
 f.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener("change",()=>{document.getElementById("cntWrap").style.display=f.att.value==="yes"?"":"none"}));
 const SHEET_URL=""; /* paste the Google Apps Script web app URL here */
 const st=document.getElementById("status");
-try{const prev=localStorage.getItem("rsvp-done");if(prev){st.textContent=`Your RSVP is already saved, ${prev}. Sending again will update it.`;document.getElementById("nm").value=prev}}catch(err){}
+const phEl=document.getElementById("ph");
+try{const prev=JSON.parse(localStorage.getItem("rsvp-done")||"null");if(prev&&prev.name){st.textContent=`Your RSVP is already saved, ${prev.name}. Send again to update it.`;document.getElementById("nm").value=prev.name;phEl.value=prev.phone||""}}catch(err){}
 f.addEventListener("submit",async e=>{e.preventDefault();const nm=document.getElementById("nm").value.trim();if(!nm){document.getElementById("nm").focus();return}
+ const dg=phEl.value.replace(/\D/g,"");const phone=dg.length>=10?dg.slice(-10):"";
+ if(!phone){st.textContent="Please enter a valid 10-digit mobile number.";phEl.focus();return}
  const yes=f.att.value==="yes";const btn=f.querySelector('button[type=submit]');
  const m=yes?`Namaste! This is ${nm}.\nWe will be there for Sweta & Yash's wedding in Gir, ${n} ${n>1?"guests":"guest"} in total.\nSee you in the wild!`:`Namaste! This is ${nm}.\nSorry, we won't be able to make it to Sweta & Yash's wedding, but our blessings are with you both!`;
  document.getElementById("msg").textContent=m;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(m);
  if(SHEET_URL){btn.disabled=true;btn.textContent="Sending...";
-  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:nm,attending:yes?"Yes":"No",guests:yes?String(n):"0"})});
-   st.textContent=yes?`Thank you, ${nm}! Your RSVP for ${n} ${n>1?"guests":"guest"} is saved.`:`Thank you, ${nm}. We will miss you!`;btn.textContent="RSVP sent ✓";
-   try{localStorage.setItem("rsvp-done",nm)}catch(err){}}
+  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:nm,phone:phone,attending:yes?"Yes":"No",guests:yes?String(n):"0"})});
+   st.textContent=yes?`Thank you, ${nm}! Your RSVP for ${n} ${n>1?"guests":"guest"} is saved.`:`Thank you, ${nm}. We will miss you!`;btn.textContent="Update my RSVP";
+   try{localStorage.setItem("rsvp-done",JSON.stringify({name:nm,phone:phone}))}catch(err){}btn.disabled=false;}
   catch(err){st.textContent="Could not save right now. Please send it on WhatsApp instead.";btn.disabled=false;btn.textContent="Try again"}}
  document.getElementById("out").style.display="block"});
 document.getElementById("cp").addEventListener("click",async()=>{const b=document.getElementById("cp");try{await navigator.clipboard.writeText(document.getElementById("msg").textContent);b.textContent="Copied!"}catch(err){b.textContent="Select and copy the text above"}});
