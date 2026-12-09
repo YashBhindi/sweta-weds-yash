@@ -120,6 +120,11 @@ h2{font:600 clamp(26px,5vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 1
 @keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(300px) rotate(300deg)}}
 #music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(6,34,28,.85);color:var(--gold);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 #music.show{display:grid}
+#ytcard{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:41;width:220px;border-radius:16px;overflow:hidden;background:#04110f;border:1px solid rgba(217,178,90,.6);box-shadow:0 10px 28px rgba(0,0,0,.5);transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .5s,opacity .5s}
+#ytcard.open{transform:none;opacity:1;pointer-events:auto}
+.ythead{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 12px;font:600 12px Cinzel,serif;color:var(--gold)}
+.ythead button{width:36px;height:36px;border:0;background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
+#ytp,#ytcard iframe{display:block;width:220px;height:200px;border:0}
 #music svg{width:24px;height:24px}
 #music.on .bars i{animation:eq .9s ease-in-out infinite}
 .bars{display:flex;gap:3px;align-items:flex-end;height:20px}
@@ -218,8 +223,8 @@ body{font-size:16px}
   <button id="openBtn" type="button">Tap to enter the jungle</button>
 </div>
 
-<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
-<button id="music" type="button" aria-label="Pause music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<div id="ytcard" aria-label="Our song player"><div class="ythead"><span>Our song · Maskara</span><button id="ytclose" type="button" aria-label="Close song player">×</button></div><div id="ytp"></div></div>
+<button id="music" type="button" aria-label="Play our song"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <main>
 <section class="band hero">
   <div class="toran" aria-hidden="true"></div>
@@ -333,14 +338,22 @@ const mk=side=>{let s="";for(let li=0;li<4;li++){const inset=330+li*40;for(let k
 document.getElementById("lL").innerHTML=mk(-1);document.getElementById("lR").innerHTML=mk(1);
 const cover=document.getElementById("cover");
 for(let i=0;i<28;i++){const f=document.createElement("div");f.className="fly";f.style.left=rnd()*100+"%";f.style.top=rnd()*100+"%";f.style.animationDelay=(-rnd()*7)+"s";cover.appendChild(f)}
-/* music: starts with the tap that opens the invite */
-const bgm=document.getElementById("bgm"),mb=document.getElementById("music");let wantMusic=true;
-const fadeTo=(v,ms)=>{const s=bgm.volume,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);bgm.volume=s+(v-s)*k;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-const setUi=on=>{mb.classList.toggle("on",on);mb.setAttribute("aria-label",on?"Pause music":"Play music")};
-const playM=()=>{bgm.volume=0;const p=bgm.play();if(p&&p.then)p.then(()=>{fadeTo(.7,1500);setUi(true)}).catch(()=>setUi(false));else setUi(true)};
-mb.addEventListener("click",()=>{if(bgm.paused){wantMusic=true;playM()}else{wantMusic=false;bgm.pause();setUi(false)}});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){bgm.pause()}else if(wantMusic&&mb.classList.contains("show")){playM()}});
-document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");playM()});
+/* music: the official song plays through YouTube's own player (visible while it plays) */
+const YT_ID=""; /* official YouTube video id, e.g. from youtube.com/watch?v=XXXX */
+const YT_START=12;
+const mb=document.getElementById("music"),card=document.getElementById("ytcard");let yp=null,ready=false,want=false;
+const ui=on=>{mb.classList.toggle("on",on);mb.setAttribute("aria-label",on?"Hide song player":"Play our song")};
+const showCard=v=>{card.classList.toggle("open",v)};
+window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player("ytp",{videoId:YT_ID,playerVars:{start:YT_START,playsinline:1,rel:0,modestbranding:1},events:{
+ onReady:()=>{ready=true;if(want){yp.playVideo()}},
+ onStateChange:e=>{ui(e.data===1);if(e.data===0){yp.seekTo(YT_START);yp.playVideo()}}}})};
+if(YT_ID){const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)}
+const startSong=()=>{if(!YT_ID)return;want=true;showCard(true);mb.classList.add("show");if(ready)yp.playVideo()};
+const stopSong=()=>{want=false;if(ready)yp.pauseVideo();showCard(false);ui(false)};
+mb.addEventListener("click",()=>{card.classList.contains("open")?stopSong():startSong()});
+document.getElementById("ytclose").addEventListener("click",stopSong);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&ready)yp.pauseVideo()});
+document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);startSong()});
 
 /* countdown to 28 Jan 2027, 2:00 PM IST */
 const T=Date.UTC(2027,0,28,8,30);
