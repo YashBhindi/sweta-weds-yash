@@ -118,6 +118,16 @@ h2{font:600 clamp(26px,5vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 1
 @keyframes rise{50%{transform:translateY(-8px)}}
 .petal{animation:fall 6s linear infinite}
 @keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(300px) rotate(300deg)}}
+#music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(6,34,28,.85);color:var(--gold);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+#music.show{display:grid}
+#music svg{width:24px;height:24px}
+#music.on .bars i{animation:eq .9s ease-in-out infinite}
+.bars{display:flex;gap:3px;align-items:flex-end;height:20px}
+.bars i{width:4px;height:6px;background:var(--gold);border-radius:2px}
+.bars i:nth-child(2){animation-delay:-.3s!important}.bars i:nth-child(3){animation-delay:-.6s!important}
+#music:not(.on) .bars i{height:4px}
+@keyframes eq{0%,100%{height:5px}50%{height:20px}}
+#music:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* traditional touches */
 .toran{position:absolute;left:0;right:0;top:0;height:70px;pointer-events:none;background:radial-gradient(circle at 50% 0,#f59e0b 0 10px,transparent 11px) 0 -2px/34px 22px repeat-x,radial-gradient(circle at 50% 0,#fff2cf 0 8px,transparent 9px) 17px 8px/34px 22px repeat-x}
 .toran::after{content:"";position:absolute;left:0;right:0;top:22px;height:40px;background:conic-gradient(from 150deg at 50% 0,transparent 0 60deg,#2e7d32 60deg 120deg,transparent 120deg) 0 0/68px 40px repeat-x}
@@ -208,6 +218,8 @@ body{font-size:16px}
   <button id="openBtn" type="button">Tap to enter the jungle</button>
 </div>
 
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="music" type="button" aria-label="Pause music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <main>
 <section class="band hero">
   <div class="toran" aria-hidden="true"></div>
@@ -321,7 +333,14 @@ const mk=side=>{let s="";for(let li=0;li<4;li++){const inset=330+li*40;for(let k
 document.getElementById("lL").innerHTML=mk(-1);document.getElementById("lR").innerHTML=mk(1);
 const cover=document.getElementById("cover");
 for(let i=0;i<28;i++){const f=document.createElement("div");f.className="fly";f.style.left=rnd()*100+"%";f.style.top=rnd()*100+"%";f.style.animationDelay=(-rnd()*7)+"s";cover.appendChild(f)}
-document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0)});
+/* music: starts with the tap that opens the invite */
+const bgm=document.getElementById("bgm"),mb=document.getElementById("music");let wantMusic=true;
+const fadeTo=(v,ms)=>{const s=bgm.volume,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);bgm.volume=s+(v-s)*k;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const setUi=on=>{mb.classList.toggle("on",on);mb.setAttribute("aria-label",on?"Pause music":"Play music")};
+const playM=()=>{bgm.volume=0;const p=bgm.play();if(p&&p.then)p.then(()=>{fadeTo(.7,1500);setUi(true)}).catch(()=>setUi(false));else setUi(true)};
+mb.addEventListener("click",()=>{if(bgm.paused){wantMusic=true;playM()}else{wantMusic=false;bgm.pause();setUi(false)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){bgm.pause()}else if(wantMusic&&mb.classList.contains("show")){playM()}});
+document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");playM()});
 
 /* countdown to 28 Jan 2027, 2:00 PM IST */
 const T=Date.UTC(2027,0,28,8,30);
