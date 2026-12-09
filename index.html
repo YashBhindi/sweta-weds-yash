@@ -339,7 +339,7 @@ document.getElementById("lL").innerHTML=mk(-1);document.getElementById("lR").inn
 const cover=document.getElementById("cover");
 for(let i=0;i<28;i++){const f=document.createElement("div");f.className="fly";f.style.left=rnd()*100+"%";f.style.top=rnd()*100+"%";f.style.animationDelay=(-rnd()*7)+"s";cover.appendChild(f)}
 /* music: the official song plays through YouTube's own player (visible while it plays) */
-const YT_ID=""; /* official YouTube video id, e.g. from youtube.com/watch?v=XXXX */
+const YT_ID="DgKHBJWYpFs"; /* official YouTube video id, e.g. from youtube.com/watch?v=XXXX */
 const YT_START=12;
 const mb=document.getElementById("music"),card=document.getElementById("ytcard");let yp=null,ready=false,want=false;
 const ui=on=>{mb.classList.toggle("on",on);mb.setAttribute("aria-label",on?"Hide song player":"Play our song")};
