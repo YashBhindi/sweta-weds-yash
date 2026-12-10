@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedding Planner · Sweta & Yash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2e7;--card:#fffdf8;--ink:#1d2b26;--muted:#6b7a72;--line:#e6dcc6;--green:#06221c;--green2:#0f3d32;--gold:#c79a3a;--gold2:#d9b25a;--red:#b4413a;--amber:#c7861d;--ok:#2f7d55;--blue:#3c6e9c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#f3ead6;padding:18px 20px 0}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+.brand .s{font-family:'Great Vibes',cursive;font-size:34px;color:var(--gold2);line-height:1}
+.brand .t{font-family:Cinzel,serif;letter-spacing:.12em;font-size:12px;opacity:.85;margin-top:4px}
+.sync{display:flex;align-items:center;gap:8px;font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:#888;display:inline-block}
+.dot.on{background:#5fd18f}.dot.busy{background:var(--gold2)}.dot.err{background:#ff6b6b}
+nav{display:flex;gap:4px;max-width:1200px;margin:14px auto 0;overflow-x:auto}
+nav button{background:none;border:0;color:#cfdcd3;padding:10px 14px;font:600 13px Inter;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.act{color:#fff;border-bottom-color:var(--gold2)}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 90px}
+.btn{background:var(--green2);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 13px Inter;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1d1606}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:12px}.btn.danger{background:var(--red)}
+header .btn.ghost{color:#f3ead6;border-color:rgba(255,255,255,.3)}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.v.red{color:var(--red)}.v.ok{color:var(--ok)}
+h2{font-family:Cinzel,serif;font-size:15px;letter-spacing:.06em;margin:22px 0 10px;color:var(--green2)}
+.two{grid-template-columns:1fr 1fr}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.bar{height:8px;background:#efe6d2;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.bar.over>i{background:var(--red)}
+.prow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+.prow .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .c{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink)}
+.filters input[type=search]{flex:1;min-width:180px}
+.group{margin-bottom:14px}
+.ghead{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;font-weight:600;cursor:pointer;user-select:none}
+.ghead .meta{font-weight:400;color:var(--muted);font-size:12px}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px}
+.item.done .tt{text-decoration:line-through;color:var(--muted)}
+.chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--gold);background:#fff;cursor:pointer;display:grid;place-items:center;font-size:13px;color:#fff;padding:0}
+.chk.doing{background:#f6e7c4}.chk.doing::after{content:'…';color:var(--amber);font-weight:700}
+.chk.done{background:var(--ok);border-color:var(--ok)}.chk.done::after{content:'✓'}
+.tt{cursor:pointer;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip{font-size:11px;padding:2px 7px;border-radius:20px;background:#f1ead9;color:#5d5340}
+.chip.ev{background:#e3efe8;color:var(--green2)}
+.chip.late{background:#f8dcd9;color:var(--red);font-weight:600}
+.chip.soon{background:#fbecc9;color:#8a5a0b}
+.chip.hi{background:var(--red);color:#fff}
+.amt{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.amt small{display:block;color:var(--muted);font-size:11px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.tablewrap{overflow-x:auto}
+.ev-card h3{font-family:Cinzel,serif;margin:0;font-size:16px;color:var(--green2)}
+.ev-card .when{color:var(--muted);font-size:12px;margin:4px 0 10px}
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.dress div{background:#f7f1e3;border-radius:8px;padding:8px;font-size:12px}
+.dress b{display:block;font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.evlist{font-size:13px;margin:8px 0 0;padding:0;list-style:none}
+.evlist li{padding:4px 0;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.evlist li.d{color:var(--muted);text-decoration:line-through}
+.evlist .cat{font-size:10px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(6,34,28,.55);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;z-index:50;overflow:auto}
+.modal.open{display:flex}
+.mbox{background:var(--card);border-radius:14px;width:100%;max-width:560px;padding:20px}
+.mbox h3{margin:0 0 14px;font-family:Cinzel,serif;color:var(--green2)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
+.form .full{grid-column:1/-1}
+.mact{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.fab{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:var(--gold);color:#1d1606;font-size:28px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:40}
+.note{background:#fbf3df;border:1px solid #ecd9a8;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1}
+.next li{cursor:pointer}
+.hidden{display:none!important}
+@media print{header nav,.fab,.filters,.btn{display:none!important}body{background:#fff}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand"><div class="s">Sweta & Yash</div><div class="t">WEDDING PLANNER · SAAVAJ RESORT, SASAN GIR · 28–29 JAN 2027</div></div>
+    <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Saved on this device</span>
+      <button class="btn ghost sm" id="syncBtn" title="Sync with Google Sheet">⟳ Sync</button></div>
+  </div>
+  <nav id="nav">
+    <button data-v="dash" class="act">Dashboard</button>
+    <button data-v="list">Checklist</button>
+    <button data-v="events">Ceremonies</button>
+    <button data-v="budget">Budget</button>
+    <button data-v="settings">Sheet & Backup</button>
+  </nav>
+</header>
+<main>
+  <section id="v-dash"></section>
+  <section id="v-list" class="hidden">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search tasks, vendors, notes…">
+      <select id="fEv"><option value="">All ceremonies</option></select>
+      <select id="fCat"><option value="">All categories</option></select>
+      <select id="fSt"><option value="">All status</option><option value="pending">Pending (not done)</option><option>To do</option><option>In progress</option><option>Done</option><option value="late">Overdue</option><option value="week">Due in 7 days</option></select>
+      <select id="fSide"><option value="">Both sides</option><option>Bhindi</option><option>Pala</option><option>Both</option></select>
+      <select id="fOwner"><option value="">Anyone</option></select>
+      <select id="gBy"><option value="c">Group: Category</option><option value="e">Group: Ceremony</option><option value="d">Group: Due date</option></select>
+    </div>
+    <div id="listOut"></div>
+  </section>
+  <section id="v-events" class="hidden"></section>
+  <section id="v-budget" class="hidden"></section>
+  <section id="v-settings" class="hidden"></section>
+</main>
+<button class="fab" id="fab" title="Add task">+</button>
+
+<div class="modal" id="modal"><div class="mbox">
+  <h3 id="mTitle">Add task</h3>
+  <div class="form">
+    <label class="full">Task<input id="iT" placeholder="e.g. Book dhol for Baraat"></label>
+    <label>Ceremony<select id="iE"></select></label>
+    <label>Category<select id="iC"></select></label>
+    <label>Status<select id="iS"><option>To do</option><option>In progress</option><option>Done</option></select></label>
+    <label>Priority<select id="iP"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+    <label>Due date<input type="date" id="iD"></label>
+    <label>Owner<input id="iO" list="owners" placeholder="Who is handling it"></label>
+    <label>Side<select id="iSd"><option>Both</option><option>Bhindi</option><option>Pala</option></select></label>
+    <label>Vendor / contact<input id="iV" placeholder="Name, phone"></label>
+    <label>Estimated ₹<input type="number" id="iEst" min="0" step="100"></label>
+    <label>Actual / final quote ₹<input type="number" id="iAct" min="0" step="100"></label>
+    <label>Paid so far ₹<input type="number" id="iPaid" min="0" step="100"></label>
+    <label class="full">Notes<textarea id="iN" rows="3" placeholder="Sizes, colours, quantities, links…"></textarea></label>
+  </div>
+  <div class="mact"><button class="btn danger" id="mDel">Delete</button>
+    <div style="display:flex;gap:8px"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save</button></div></div>
+</div></div>
+<datalist id="owners"></datalist>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== Reference data ===================== */
+const WEDDING = new Date('2027-01-28T15:00:00+05:30');
+const CATS = ["Venue & Stay","Clothes & Jewellery","Ritual Items","Decoration","Transport","Invitations","Food & Catering","Photo & Video","Music & Entertainment","Beauty & Grooming","Gifts & Favours","Documents","Misc & Day-of"];
+const EVENTS = [
+ {n:"General Planning",when:"Now → 27 Jan",venue:"—",about:"Everything that isn't tied to one function: bookings, guests, buses, budget."},
+ {n:"Pre-wedding (Home)",when:"Before leaving for Sasan Gir · dates per muhurat",venue:"Home (both families)",about:"Ganesh Sthapana, Grah Shanti, Mehendi, Mameru."},
+ {n:"Pratham Pher",when:"Thu 28 Jan · 3 PM onwards",venue:"Resort banquet hall",about:"Mandap Sthapna and first rituals.",palette:"Red & maroon",he:"Traditional kurta",she:"Semi-traditional dress / saree"},
+ {n:"Raas & Radiance",when:"Thu 28 Jan · 8:30 PM",venue:"Main lawn",about:"Sangeet Sandhya & Dandiya Raas. Theme: shimmer.",palette:"Shimmer · western ballroom",he:"Tux / blazer / dark Jodhpuri",she:"Gown / shimmer dress / western saree"},
+ {n:"The Haldi Hues",when:"Fri 29 Jan · 10 AM",venue:"Main pool area",about:"Vrindavan-style Haldi with surprises & games.",palette:"Pastels · no yellow",he:"Pastel kurta (no yellow)",she:"Pastel outfit (no yellow)"},
+ {n:"Baraat",when:"Fri 29 Jan · ~6 PM",venue:"Resort (groom's side)",about:"Groom's procession, Ponkhvu welcome at the mandap."},
+ {n:"The Wedding Soirée",when:"Fri 29 Jan · 9 PM",venue:"Resort",about:"Hastmelap, Kanyadaan, Mangal Fera, Saptapadi.",palette:"Night-time palette · heavy traditional",he:"Sherwani / Indo-western",she:"Panetar / bridal lehenga"},
+ {n:"Vidaai & After",when:"30 Jan onwards",venue:"Resort → home",about:"Vidaai, return travel, Griha Pravesh, registration."}
+];
+const EVN = EVENTS.map(e=>e.n);
+const EC = {G:0,PRE:1,PP:2,RR:3,HH:4,BA:5,WS:6,VA:7};
+const CC = {VEN:0,CLO:1,RIT:2,DEC:3,TRA:4,INV:5,FOO:6,PHO:7,MUS:8,BEA:9,GIF:10,DOC:11,MIS:12};
+// code|ceremony|task|due(MM-DD)|indicative ₹|priority(H/M/L)
+const SEED = `
+VEN|G|Sign resort contract & pay advance|12-15|0|H
+VEN|G|Confirm banquet hall, main lawn, pool & restaurant hall timings with resort|12-20|0|H
+VEN|G|Room list & allotment for both families|01-10|0|H
+VEN|G|Send final rooming list to resort (names, check-in/out)|01-20|0|H
+VEN|G|Rain / cold-weather backup plan for outdoor events|01-05|0|M
+VEN|G|Welcome desk & room-key handover plan|01-25|0|M
+VEN|VA|Final settlement with resort|01-30|0|M
+CLO|PP|Groom: traditional kurta (red & maroon)|12-25|8000|M
+CLO|PP|Bride: semi-traditional dress / saree (red & maroon)|12-25|15000|M
+CLO|RR|Groom: tux / blazer / dark Jodhpuri|12-28|15000|M
+CLO|RR|Bride: gown / shimmer dress / western saree|12-28|20000|M
+CLO|HH|Groom: pastel kurta (no yellow)|12-30|5000|M
+CLO|HH|Bride: pastel outfit (no yellow)|12-30|10000|M
+CLO|WS|Groom: sherwani, safa, dupatta & mojdi|12-20|35000|H
+CLO|WS|Bride: Panetar / Gharchola & bridal lehenga|12-20|60000|H
+CLO|WS|Groom: kalgi, mala, kataar|01-05|4000|M
+CLO|WS|Bride: bridal jewellery, chuda & kaleera|01-05|0|H
+CLO|G|Mangalsutra & wedding rings|01-05|0|H
+CLO|BA|Safas for Baraat men (groom's side)|01-10|6000|M
+CLO|G|Parents' outfits for every function (both families)|01-10|30000|M
+CLO|G|Footwear & accessories per event|01-10|8000|L
+CLO|G|Final fittings & alterations|01-15|3000|H
+CLO|G|Pack outfits in labelled bags per event|01-24|0|M
+RIT|PRE|Fix muhurat & book Maharaj for all rituals|12-15|21000|H
+RIT|PRE|Ganesh Sthapana: idol, kumkum, chokha, nadachhadi, puja thali|01-15|1500|M
+RIT|PRE|Grah Shanti puja samagri (as per Maharaj's list)|01-15|3000|M
+RIT|PRE|Mameru: confirm gift list with mama's side|01-15|0|M
+RIT|PP|Mandap Sthapna: manek stambh, banana plants, kalash|01-20|2500|H
+RIT|PP|Pratham Pher samagri as per Maharaj's list|01-20|2000|M
+RIT|HH|Pithi / Haldi paste, bowls, petals|01-25|2000|M
+RIT|BA|Ponkhvu items: rawaiyo, dhosaru, takli, sampudu|01-20|1500|M
+RIT|WS|Two varmalas (order fresh for 29 Jan)|01-25|4000|H
+RIT|WS|Havan kund, samidh, ghee, rice, coconuts, supari|01-20|3000|H
+RIT|WS|Kanyadaan kalash & sacred thread|01-20|0|M
+RIT|WS|Sindoor, mangalsutra tray, Saptapadi supari|01-20|500|M
+RIT|WS|Antarpat cloth & chhedachhedi (knot) cloth|01-20|1000|M
+RIT|WS|Joota chupai: shagun for the bride's sisters|01-25|5000|L
+RIT|VA|Vidaai thali: rice, kumkum, coconut|01-25|500|M
+RIT|VA|Griha Pravesh: rice kalash, kumkum-water plate, aarti|01-25|1000|M
+RIT|G|Dakshina envelopes for Maharaj & helpers|01-25|11000|M
+DEC|G|Finalise decor mood board & sign decorator quote|12-20|0|H
+DEC|PP|Banquet hall decor: red & maroon, mandap|01-05|40000|H
+DEC|RR|Main lawn shimmer decor, stage, dance floor, lights|01-05|60000|H
+DEC|HH|Vrindavan pastel decor at pool, flower swing|01-05|40000|H
+DEC|WS|Wedding mandap night decor, lighting & aisle|01-05|100000|H
+DEC|BA|Baraat car / ghodi decoration|01-10|5000|M
+DEC|G|Welcome board, signage & direction boards|01-15|8000|M
+DEC|G|Photo booth / selfie corner|01-15|10000|L
+DEC|G|Fresh flowers: garlands & petals for all events|01-20|25000|M
+DEC|G|Decor walk-through at resort (day before)|01-27|0|M
+TRA|G|Book buses for guests (onward to Sasan Gir)|12-20|60000|H
+TRA|VA|Book return buses|12-20|0|H
+TRA|G|Guest list per bus with coordinator & phone|01-20|0|M
+TRA|G|Station / airport pickups (Junagadh, Veraval, Rajkot, Diu)|01-15|10000|M
+TRA|G|Cars for both families at the resort|01-10|8000|M
+TRA|BA|Ghodi / vintage car for Baraat|01-05|25000|M
+TRA|G|Tempo for luggage, decor & ritual material|01-15|8000|M
+TRA|G|Share route, timings & bus numbers on WhatsApp|01-22|0|M
+INV|G|Finalise guest list (Bhindi & Pala)|12-15|0|H
+INV|G|Invite website live with RSVP|12-10|0|H
+INV|G|Send digital invites (single / couple / family links)|12-20|0|H
+INV|G|Kankotri design & printing|12-20|15000|M
+INV|G|First kankotri to Ganeshji & kuldevi|12-22|0|M
+INV|G|Deliver invites in person to elders|01-05|3000|M
+INV|G|RSVP follow-up & final headcount|01-15|0|H
+INV|G|Schedule card for guests (in room / WhatsApp)|01-15|2000|L
+FOO|G|Finalise menus for every meal with resort|12-28|0|H
+FOO|PP|28 Jan lunch & high tea|01-15|0|M
+FOO|RR|Raas & Radiance dinner (main lawn)|01-15|0|M
+FOO|HH|Haldi breakfast, snacks & drinks|01-15|0|M
+FOO|WS|Wedding dinner & dessert counters|01-15|0|H
+FOO|G|Jain / special meal counts|01-15|0|M
+FOO|G|Welcome drinks & tea/coffee counters|01-15|0|L
+FOO|G|Send per-meal headcount to resort|01-22|0|H
+PHO|G|Book photographer & videographer|12-15|80000|H
+PHO|G|Shot list per event & family list|01-15|0|M
+PHO|G|Check drone permission near Gir (eco-sensitive zone)|01-05|0|M
+PHO|G|Reels / same-day edit|01-15|10000|L
+MUS|RR|DJ & sound for Raas & Radiance|12-28|40000|H
+MUS|RR|Dandiya sticks for guests|01-15|3000|M
+MUS|RR|Family dance choreography & performance list|12-25|15000|M
+MUS|BA|Dhol & band for Baraat|01-05|10000|H
+MUS|HH|Haldi games & surprises|01-20|3000|L
+MUS|G|Anchor / emcee|01-05|10000|L
+MUS|WS|Shehnai / live instrumental at wedding|01-05|15000|L
+BEA|G|Bridal makeup artist (all events)|12-20|60000|H
+BEA|PRE|Mehendi artist (bride & family)|12-28|15000|M
+BEA|G|Family hair & makeup|01-10|15000|L
+BEA|G|Groom grooming: facial, haircut|01-20|5000|L
+GIF|G|Return gifts / favours for guests|01-05|30000|M
+GIF|G|Room welcome hampers|01-10|25000|L
+GIF|G|Paheramani gifts for relatives|01-10|0|M
+GIF|G|Shagun envelopes & cash plan|01-20|0|M
+GIF|VA|Thank-you gifts for helpers & coordinators|01-25|5000|L
+DOC|G|ID proofs of all guests for resort check-in|01-20|0|M
+DOC|G|Vendor contracts & receipts in one folder|01-10|0|M
+DOC|VA|Marriage registration: IDs, photos, witnesses|02-05|0|M
+MIS|G|Run-of-show timeline shared with all vendors|01-20|0|H
+MIS|G|Day-of coordinators from each family|01-15|0|H
+MIS|G|Emergency kit: first aid, pins, chargers, umbrellas|01-25|1000|M
+MIS|G|Contingency fund|01-27|50000|M
+MIS|VA|Honeymoon booking|01-10|0|L`;
+function seedItems(){
+  return SEED.trim().split('\n').map((l,i)=>{
+    const [c,e,t,d,est,p]=l.split('|');
+    const y=d.startsWith('12')?'2026':'2027';
+    return {id:'s'+(i+1),c:CATS[CC[c]],e:EVN[EC[e]],t,s:t==='Invite website live with RSVP'?'Done':'To do',
+      p:{H:'High',M:'Medium',L:'Low'}[p],d:y+'-'+d,o:'',sd:'Both',v:'',est:+est||0,act:0,paid:0,n:'',u:0,x:false};
+  });
+}
+/* ===================== State ===================== */
+const LS='swy-planner-v1';
+let S = load();
+function load(){
+  try{const r=JSON.parse(localStorage.getItem(LS)); if(r&&r.items) return r;}catch(e){}
+  return {items:seedItems(),settings:{budget:1500000,u:0},sheet:{url:'',key:''},lastSync:0};
+}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const live=()=>S.items.filter(i=>!i.x);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fmtD=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+const committed=i=>i.act>0?i.act:i.est;
+function dueState(i){if(i.s==='Done'||!i.d)return'';const t=today();if(i.d<t)return'late';if(i.d<=addDays(t,7))return'soon';return''}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function change(){persist();render();queueSync()}
+
+/* ===================== Views ===================== */
+let view='dash';
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.v===v));
+  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='v-'+v));render();window.scrollTo(0,0)}
+function render(){({dash:rDash,list:rList,events:rEvents,budget:rBudget,settings:rSettings})[view]();fillOwners()}
+
+function stats(arr){const done=arr.filter(i=>i.s==='Done').length;return{n:arr.length,done,pct:arr.length?Math.round(done/arr.length*100):0}}
+function rDash(){
+  const it=live(), st=stats(it), t=today();
+  const late=it.filter(i=>dueState(i)==='late'), soon=it.filter(i=>dueState(i)==='soon');
+  const days=Math.max(0,Math.ceil((WEDDING-new Date())/864e5));
+  const est=it.reduce((a,i)=>a+i.est,0), com=it.reduce((a,i)=>a+committed(i),0), paid=it.reduce((a,i)=>a+i.paid,0);
+  const B=S.settings.budget||0, left=B-com;
+  const next=it.filter(i=>i.s!=='Done').sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')||(a.p==='High'?-1:1)).slice(0,10);
+  const prog=(list,key)=>list.map(n=>{const a=it.filter(i=>i[key]===n);if(!a.length)return'';const s=stats(a);
+    return `<div class="prow" data-f="${key}" data-val="${esc(n)}"><div class="n">${esc(n)}</div><div class="bar"><i style="width:${s.pct}%"></i></div><div class="c">${s.done}/${s.n}</div></div>`}).join('');
+  $('#v-dash').innerHTML=`
+  <div class="grid kpis">
+    <div class="card kpi"><div class="l">Days to go</div><div class="v">${days}</div><div class="sub">Pratham Pher · 28 Jan, 3 PM</div></div>
+    <div class="card kpi"><div class="l">Tasks done</div><div class="v">${st.pct}%</div><div class="sub">${st.done} of ${st.n} · ${st.n-st.done} pending</div></div>
+    <div class="card kpi" data-go="late" style="cursor:pointer"><div class="l">Overdue</div><div class="v ${late.length?'red':'ok'}">${late.length}</div><div class="sub">${soon.length} more due this week</div></div>
+    <div class="card kpi"><div class="l">Budget</div><div class="v">${inr(B)}</div><div class="sub">Planned ${inr(est)}</div></div>
+    <div class="card kpi"><div class="l">Committed</div><div class="v ${left<0?'red':''}">${inr(com)}</div><div class="sub">${left<0?'Over by '+inr(-left):inr(left)+' left in budget'}</div></div>
+    <div class="card kpi"><div class="l">Paid / to pay</div><div class="v">${inr(paid)}</div><div class="sub">${inr(Math.max(0,com-paid))} still to pay</div></div>
+  </div>
+  <div class="grid two">
+    <div><h2>Next up</h2><div class="card next">${next.length?next.map(itemRow).join(''):'<div class="empty">All done 🎉</div>'}</div></div>
+    <div><h2>By ceremony</h2><div class="card">${prog(EVN,'e')}</div>
+      <h2>By category</h2><div class="card">${prog(CATS,'c')}</div></div>
+  </div>`;
+  bindItems($('#v-dash'));
+  $('#v-dash').querySelectorAll('.prow').forEach(r=>r.onclick=()=>{resetFilters();(r.dataset.f==='e'?$('#fEv'):$('#fCat')).value=r.dataset.val;$('#fSt').value='pending';show('list')});
+  $('#v-dash').querySelector('[data-go=late]').onclick=()=>{resetFilters();$('#fSt').value='late';show('list')};
+}
+function itemRow(i){
+  const ds=dueState(i), cls=i.s==='Done'?'done':i.s==='In progress'?'doing':'';
+  const amt=committed(i);
+  return `<div class="item ${i.s==='Done'?'done':''}" data-id="${i.id}">
+    <button class="chk ${cls}" data-chk title="Click: To do → In progress → Done"></button>
+    <div><div class="tt" data-edit>${esc(i.t)}</div><div class="chips">
+      <span class="chip ev">${esc(i.e)}</span><span class="chip">${esc(i.c)}</span>
+      ${i.p==='High'&&i.s!=='Done'?'<span class="chip hi">High</span>':''}
+      ${i.d?`<span class="chip ${ds}">${ds==='late'?'Overdue · ':''}${fmtD(i.d)}</span>`:''}
+      ${i.o?`<span class="chip">👤 ${esc(i.o)}</span>`:''}${i.sd&&i.sd!=='Both'?`<span class="chip">${esc(i.sd)}</span>`:''}
+      ${i.v?`<span class="chip">📞 ${esc(i.v)}</span>`:''}${i.n?`<span class="chip" title="${esc(i.n)}">📝</span>`:''}</div></div>
+    <div class="amt">${amt?inr(amt):''}${i.paid?`<small>paid ${inr(i.paid)}</small>`:''}</div></div>`;
+}
+function bindItems(root){
+  root.querySelectorAll('.item').forEach(el=>{const it=S.items.find(x=>x.id===el.dataset.id);
+    el.querySelector('[data-chk]').onclick=()=>{it.s={'To do':'In progress','In progress':'Done','Done':'To do'}[it.s];it.u=Date.now();change()};
+    el.querySelector('[data-edit]').onclick=()=>openModal(it)});
+}
+/* ---- Checklist ---- */
+['#q','#fEv','#fCat','#fSt','#fSide','#fOwner','#gBy'].forEach(s=>$(s).addEventListener('input',()=>view==='list'&&rList()));
+function resetFilters(){['#q','#fEv','#fCat','#fSt','#fSide','#fOwner'].forEach(s=>$(s).value='')}
+const collapsed=new Set();
+function rList(){
+  const q=$('#q').value.toLowerCase(), ev=$('#fEv').value, ca=$('#fCat').value, st=$('#fSt').value, sd=$('#fSide').value, ow=$('#fOwner').value, g=$('#gBy').value, t=today();
+  let a=live().filter(i=>(!q||(i.t+' '+i.v+' '+i.n+' '+i.o).toLowerCase().includes(q))&&(!ev||i.e===ev)&&(!ca||i.c===ca)&&(!sd||i.sd===sd)&&(!ow||i.o===ow)&&
+    (!st||(st==='pending'?i.s!=='Done':st==='late'?dueState(i)==='late':st==='week'?(i.s!=='Done'&&i.d&&i.d<=addDays(t,7)):i.s===st)));
+  a.sort((x,y)=>(x.s==='Done')-(y.s==='Done')||(x.d||'9').localeCompare(y.d||'9'));
+  let groups;
+  if(g==='d'){const b=i=>!i.d?'No date':i.d<t&&i.s!=='Done'?'Overdue':i.d<=addDays(t,7)?'This week':i.d.slice(0,7)==='2026-12'?'December':i.d.slice(0,7)==='2027-01'?'January':'Later';
+    groups=['Overdue','This week','December','January','Later','No date'].map(n=>[n,a.filter(i=>b(i)===n)]);}
+  else groups=(g==='c'?CATS:EVN).map(n=>[n,a.filter(i=>i[g]===n)]);
+  groups=groups.filter(x=>x[1].length);
+  $('#listOut').innerHTML=groups.length?groups.map(([n,arr])=>{const s=stats(arr),money=arr.reduce((m,i)=>m+committed(i),0);
+    return `<div class="group"><div class="ghead" data-g="${esc(n)}"><span>${collapsed.has(n)?'▸':'▾'} ${esc(n)}</span><span class="meta">${s.done}/${s.n} done${money?' · '+inr(money):''}</span></div>
+    ${collapsed.has(n)?'':arr.map(itemRow).join('')}</div>`}).join(''):'<div class="empty">No tasks match these filters.</div>';
+  bindItems($('#listOut'));
+  $('#listOut').querySelectorAll('.ghead').forEach(h=>h.onclick=()=>{const n=h.dataset.g;collapsed.has(n)?collapsed.delete(n):collapsed.add(n);rList()});
+}
+/* ---- Ceremonies ---- */
+function rEvents(){
+  const it=live();
+  $('#v-events').innerHTML=`<div class="grid two">${EVENTS.map(ev=>{const a=it.filter(i=>i.e===ev.n),s=stats(a),money=a.reduce((m,i)=>m+committed(i),0);
+    const order=CATS;a.sort((x,y)=>order.indexOf(x.c)-order.indexOf(y.c));
+    return `<div class="card ev-card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(ev.n)}</h3><span class="chip">${s.done}/${s.n} · ${inr(money)}</span></div>
+      <div class="when">${esc(ev.when)} · ${esc(ev.venue)}</div><div class="bar"><i style="width:${s.pct}%"></i></div>
+      <p style="font-size:13px;margin:10px 0 0">${esc(ev.about)}</p>
+      ${ev.he?`<div class="dress"><div><b>Groom</b>${esc(ev.he)}</div><div><b>Bride</b>${esc(ev.she)}</div></div><div style="font-size:12px;color:var(--muted)">Palette: ${esc(ev.palette)}</div>`:''}
+      <ul class="evlist">${a.map(i=>`<li class="${i.s==='Done'?'d':''}" data-id="${i.id}"><span>${i.s==='Done'?'✅':i.s==='In progress'?'⏳':'⬜'}</span><span>${esc(i.t)}</span><span class="cat">${esc(i.c)}</span></li>`).join('')}</ul>
+      <button class="btn ghost sm" style="margin-top:10px" data-add="${esc(ev.n)}">+ Add to ${esc(ev.n)}</button></div>`}).join('')}</div>`;
+  $('#v-events').querySelectorAll('li[data-id]').forEach(li=>li.onclick=()=>openModal(S.items.find(x=>x.id===li.dataset.id)));
+  $('#v-events').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openModal(null,{e:b.dataset.add}));
+}
+/* ---- Budget ---- */
+function rBudget(){
+  const it=live(), B=S.settings.budget||0;
+  const rows=CATS.map(c=>{const a=it.filter(i=>i.c===c);return{c,est:a.reduce((m,i)=>m+i.est,0),com:a.reduce((m,i)=>m+committed(i),0),paid:a.reduce((m,i)=>m+i.paid,0),n:a.length,noq:a.filter(i=>!i.est&&!i.act).length}});
+  const T=rows.reduce((t,r)=>({est:t.est+r.est,com:t.com+r.com,paid:t.paid+r.paid}),{est:0,com:0,paid:0});
+  const evRows=EVN.map(e=>{const a=it.filter(i=>i.e===e);return{e,com:a.reduce((m,i)=>m+committed(i),0),paid:a.reduce((m,i)=>m+i.paid,0)}});
+  const unpaid=it.filter(i=>committed(i)-i.paid>0&&i.act>0).sort((a,b)=>(committed(b)-b.paid)-(committed(a)-a.paid));
+  $('#v-budget').innerHTML=`
+  <div class="note">Seed amounts are <b>rough placeholders</b> so the totals aren't empty — replace them with your real quotes. Items showing ₹0 (venue, food, jewellery…) need your figure. <b>Committed</b> = final quote if entered, otherwise the estimate.</div>
+  <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>Total wedding budget</b>
+    <input type="number" id="bud" value="${B}" step="10000" style="width:160px"><button class="btn sm" id="budSave">Update</button>
+    <div style="flex:1;min-width:200px"><div class="bar ${T.com>B?'over':''}"><i style="width:${B?Math.min(100,T.com/B*100):0}%"></i></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">${inr(T.com)} committed of ${inr(B)} · ${T.com>B?'<b style="color:var(--red)">over by '+inr(T.com-B)+'</b>':inr(B-T.com)+' free'}</div></div></div>
+  <h2>By category</h2><div class="card tablewrap"><table><thead><tr><th>Category</th><th class="r">Estimated</th><th class="r">Committed</th><th class="r">Paid</th><th class="r">Balance</th><th class="r">Share</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr data-c="${esc(r.c)}" style="cursor:pointer"><td>${esc(r.c)}${r.noq?` <span class="chip">${r.noq} need amount</span>`:''}</td><td class="r">${inr(r.est)}</td><td class="r">${inr(r.com)}</td><td class="r">${inr(r.paid)}</td><td class="r">${inr(r.com-r.paid)}</td><td class="r">${T.com?Math.round(r.com/T.com*100):0}%</td></tr>`).join('')}
+  </tbody><tfoot><tr><td>Total</td><td class="r">${inr(T.est)}</td><td class="r">${inr(T.com)}</td><td class="r">${inr(T.paid)}</td><td class="r">${inr(T.com-T.paid)}</td><td></td></tr></tfoot></table></div>
+  <div class="grid two"><div><h2>By ceremony</h2><div class="card tablewrap"><table><thead><tr><th>Ceremony</th><th class="r">Committed</th><th class="r">Paid</th></tr></thead><tbody>
+  ${evRows.map(r=>`<tr><td>${esc(r.e)}</td><td class="r">${inr(r.com)}</td><td class="r">${inr(r.paid)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div><h2>Payments pending (final quotes)</h2><div class="card tablewrap">${unpaid.length?`<table><thead><tr><th>Item</th><th class="r">Quote</th><th class="r">Due</th></tr></thead><tbody>
+  ${unpaid.map(i=>`<tr data-id="${i.id}" style="cursor:pointer"><td>${esc(i.t)}<div style="font-size:11px;color:var(--muted)">${esc(i.v||i.c)}</div></td><td class="r">${inr(i.act)}</td><td class="r">${inr(i.act-i.paid)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Enter a final quote on a task to track its payment here.</div>'}</div></div></div>`;
+  $('#budSave').onclick=()=>{S.settings.budget=+$('#bud').value||0;S.settings.u=Date.now();change();toast('Budget updated')};
+  $('#v-budget').querySelectorAll('tr[data-c]').forEach(r=>r.onclick=()=>{resetFilters();$('#fCat').value=r.dataset.c;show('list')});
+  $('#v-budget').querySelectorAll('tr[data-id]').forEach(r=>r.onclick=()=>openModal(S.items.find(x=>x.id===r.dataset.id)));
+}
+/* ---- Settings ---- */
+function rSettings(){
+  $('#v-settings').innerHTML=`
+  <h2>Google Sheet sync</h2>
+  <div class="card">
+    <p style="margin-top:0">Connect a Google Sheet so both families see the same list on any phone, and so you can view or edit everything in the sheet too. Until you connect, everything is saved only in this browser.</p>
+    <ol style="font-size:13px;line-height:1.7;padding-left:18px">
+      <li>Create a new Google Sheet, e.g. <b>“Sweta & Yash – Wedding Planner”</b>.</li>
+      <li>Open <b>Extensions → Apps Script</b>, paste the code from <a href="https://github.com/YashBhindi/sweta-weds-yash/blob/main/apps-script/Planner.gs" target="_blank">apps-script/Planner.gs</a>, change the <code>PASSCODE</code> line, save.</li>
+      <li>Run the <b>setup</b> function once (allow access when Google asks).</li>
+      <li><b>Deploy → New deployment → Web app</b>, Execute as <b>Me</b>, Who has access <b>Anyone</b>. Copy the URL.</li>
+      <li>Paste the URL and passcode below, then press Connect. Share the passcode only with family.</li>
+    </ol>
+    <div class="form"><label class="full">Web app URL<input id="sUrl" value="${esc(S.sheet.url)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="full">Passcode<input id="sKey" type="password" value="${esc(S.sheet.key)}"></label></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn gold" id="sConn">Connect & sync</button>${S.sheet.url?'<button class="btn ghost" id="sDisc">Disconnect</button>':''}</div>
+    <p style="font-size:12px;color:var(--muted)">${S.lastSync?'Last synced '+new Date(S.lastSync).toLocaleString('en-IN'):'Not synced yet.'} Changes made by different people are merged task by task — the latest edit to each task wins.</p>
+  </div>
+  <h2>Backup & export</h2>
+  <div class="card" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="xCsv">Export CSV (Excel)</button><button class="btn" id="xJson">Download backup</button>
+    <label class="btn ghost" style="display:inline-flex;align-items:center">Restore backup<input type="file" id="xIn" accept=".json" hidden></label>
+    <button class="btn ghost" onclick="window.print()">Print checklist</button>
+    <button class="btn danger" id="xReset">Reset to starter list</button>
+  </div>`;
+  $('#sConn').onclick=async()=>{S.sheet.url=$('#sUrl').value.trim();S.sheet.key=$('#sKey').value;persist();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(S.sheet.url)){toast('Paste the Apps Script web app URL');return}await sync(true);rSettings()};
+  if($('#sDisc'))$('#sDisc').onclick=()=>{S.sheet={url:'',key:''};persist();setDot('','Saved on this device');rSettings()};
+  $('#xCsv').onclick=exportCsv;
+  $('#xJson').onclick=()=>dl('wedding-planner-backup-'+today()+'.json',JSON.stringify({items:S.items,settings:S.settings},null,1),'application/json');
+  $('#xIn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.items))throw 0;S.items=d.items;S.settings=d.settings||S.settings;S.items.forEach(i=>i.u=Date.now());change();toast('Backup restored')}catch(_){toast('Not a valid backup file')}})};
+  $('#xReset').onclick=()=>{if(confirm('Replace everything on this device with the starter list? (Sheet data is not deleted.)')){S.items=seedItems();S.items.forEach(i=>i.u=Date.now());change();toast('Reset done')}};
+}
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportCsv(){const H=['Category','Ceremony','Task','Status','Priority','Due','Owner','Side','Vendor','Estimated','Actual','Paid','Balance','Notes'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=live().map(i=>[i.c,i.e,i.t,i.s,i.p,i.d,i.o,i.sd,i.v,i.est,i.act,i.paid,committed(i)-i.paid,i.n].map(q).join(','));
+  dl('wedding-planner-'+today()+'.csv','﻿'+[H.join(','),...rows].join('\n'),'text/csv')}
+
+/* ===================== Modal ===================== */
+let editing=null;
+$('#iE').innerHTML=EVN.map(e=>`<option>${esc(e)}</option>`).join('');
+$('#iC').innerHTML=CATS.map(e=>`<option>${esc(e)}</option>`).join('');
+$('#fEv').innerHTML+=EVN.map(e=>`<option>${esc(e)}</option>`).join('');
+$('#fCat').innerHTML+=CATS.map(e=>`<option>${esc(e)}</option>`).join('');
+function fillOwners(){const o=[...new Set(live().map(i=>i.o).filter(Boolean))].sort();const cur=$('#fOwner').value;
+  $('#fOwner').innerHTML='<option value="">Anyone</option>'+o.map(x=>`<option>${esc(x)}</option>`).join('');$('#fOwner').value=o.includes(cur)?cur:'';
+  $('#owners').innerHTML=[...new Set([...o,'Yash','Sweta','Ajaybhai','Nehaben','Dineshbhai','Kiranben'])].map(x=>`<option value="${esc(x)}">`).join('')}
+function openModal(it,pre={}){
+  editing=it;const d=it||{e:$('#fEv').value||pre.e||EVN[0],c:$('#fCat').value||CATS[0],s:'To do',p:'Medium',sd:'Both',...pre};
+  $('#mTitle').textContent=it?'Edit task':'Add task';$('#mDel').classList.toggle('hidden',!it);
+  $('#iT').value=d.t||'';$('#iE').value=d.e;$('#iC').value=d.c;$('#iS').value=d.s;$('#iP').value=d.p;$('#iD').value=d.d||'';
+  $('#iO').value=d.o||'';$('#iSd').value=d.sd||'Both';$('#iV').value=d.v||'';$('#iEst').value=d.est||'';$('#iAct').value=d.act||'';$('#iPaid').value=d.paid||'';$('#iN').value=d.n||'';
+  $('#modal').classList.add('open');setTimeout(()=>$('#iT').focus(),50)}
+const closeModal=()=>$('#modal').classList.remove('open');
+$('#mCancel').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('#mSave').onclick=()=>{const t=$('#iT').value.trim();if(!t){toast('Task name is required');return}
+  const v={t,e:$('#iE').value,c:$('#iC').value,s:$('#iS').value,p:$('#iP').value,d:$('#iD').value,o:$('#iO').value.trim(),sd:$('#iSd').value,v:$('#iV').value.trim(),
+    est:+$('#iEst').value||0,act:+$('#iAct').value||0,paid:+$('#iPaid').value||0,n:$('#iN').value.trim(),u:Date.now(),x:false};
+  if(editing)Object.assign(editing,v);else S.items.push({id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...v});
+  closeModal();change();toast('Saved')};
+$('#mDel').onclick=()=>{if(editing&&confirm('Delete “'+editing.t+'”?')){editing.x=true;editing.u=Date.now();closeModal();change();toast('Deleted')}};
+$('#fab').onclick=()=>openModal(null);
+
+/* ===================== Google Sheet sync ===================== */
+let syncT=null,syncing=false,again=false;
+function setDot(c,t){$('#dot').className='dot '+c;$('#syncTxt').textContent=t}
+function queueSync(){if(!S.sheet.url)return;setDot('busy','Unsaved changes…');clearTimeout(syncT);syncT=setTimeout(()=>sync(),1500)}
+async function sync(loud){
+  if(!S.sheet.url){if(loud!==false)toast('Connect a Google Sheet in “Sheet & Backup” first');if(loud!==false)show('settings');return}
+  if(syncing){again=true;return}syncing=true;setDot('busy','Syncing…');
+  try{
+    const r=await fetch(S.sheet.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:S.sheet.key,items:S.items,settings:S.settings})});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'Sync failed');
+    S.items=j.items.map(norm);const js=j.settings;if(js&&(+js.u>(+S.settings.u||0)||(+js.u===(+S.settings.u||0)&&+js.budget)))S.settings={budget:+js.budget||0,u:+js.u||0};S.lastSync=Date.now();persist();
+    setDot('on','Synced '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));if(loud)toast('Synced with Google Sheet');
+    if(!$('#modal').classList.contains('open'))render();
+  }catch(e){setDot('err',String(e.message).includes('passcode')?'Wrong passcode':'Sync failed – saved on device');if(loud)toast(e.message||'Sync failed')}
+  syncing=false;if(again){again=false;sync()}
+}
+function norm(i){return{id:String(i.id),c:i.c||CATS[CATS.length-1],e:i.e||EVN[0],t:String(i.t||''),s:['To do','In progress','Done'].includes(i.s)?i.s:'To do',p:i.p||'Medium',d:String(i.d||'').slice(0,10),
+  o:i.o||'',sd:i.sd||'Both',v:i.v||'',est:+i.est||0,act:+i.act||0,paid:+i.paid||0,n:i.n||'',u:+i.u||0,x:i.x===true||i.x==='TRUE'||i.x==='true'}}
+$('#syncBtn').onclick=()=>sync(true);
+window.addEventListener('focus',()=>{if(S.sheet.url&&Date.now()-S.lastSync>30000)sync(false)});
+
+render();
+if(S.sheet.url)sync(false);
+</script>
+</body>
+</html>
