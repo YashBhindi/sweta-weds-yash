@@ -341,7 +341,7 @@ const EV=[
  {img:"mandap",n:"Pratham Pher",s:"Where it all begins",t:"28 January · 3:00 PM onwards",loc:"Resort Banquet Hall",k:"day",th:"Shades of red & maroon",he:"Your finest kurta or traditional look",her:"A semi-traditional dress or saree",pal:["#b3001b","#8b0000","#7a1f2b","#5c0a1f","#a52a2a","#d4a24c"],ic:"sun"},
  {img:"sangeet",n:"Raas & Radiance",s:"Dandiya night",t:"28 January · 8:30 PM",loc:"Main Lawn Area",k:"night",th:"Theme: all that shimmers",he:"Sharp formals, a blazer or dark Jodhpuri",her:"A dreamy gown, choli or western saree",note:"Bring your sparkle & dandiya moves!",pal:["#111111","#1b2a5e","#c0c6d4","#d4b46a","#b76e79","#6d1a36"],ic:"moon"},
  {img:"haldi",n:"The Haldi Hues",s:"A Vrindavan morning",t:"29 January · 10:00 AM",loc:"Main Pool Area",k:"day",th:"Style: Vrindavan pastels",both:"Pastels in many colours, no yellow!",note:"Get ready for surprises & games!",pal:["#a8d5c2","#c7b3e6","#f6c1b0","#a9cbe8","#f4b6c8","#cfe3b4"],ic:"sun"},
- {img:"wedding",n:"The Wedding Soirée",s:"Under the stars",t:"29 January · 9:00 PM",k:"night",th:"Heavy traditional glamour",both:"Your grandest traditional best",note:"Dress like the stars are watching!",ic:"moon"}];
+ {img:"wedding",n:"The Wedding Soirée",s:"Under the stars",t:"29 January · 9:00 PM",loc:"Main Lawn Area",k:"night",th:"Heavy traditional glamour",both:"Your grandest traditional best",note:"Dress like the stars are watching!",ic:"moon"}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON={sun:'<svg class="icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#f2a93b"/><g stroke="#f2a93b" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g></svg>',
  moon:'<svg class="icon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A16 16 0 0 1 30 6z" fill="#f6ead0"/></svg>'};
@@ -377,7 +377,7 @@ const DAYS=[[
  ["5:00 PM","tea","High tea","Restaurant Hall"],
  ["6:00 PM","drum","Baraat","",1,"Groom's side"],
  ["8:30 PM onwards","food","Dinner","Main Lawn Area"],
- ["9:00 PM","star","The Wedding Soirée","",1]]];
+ ["9:00 PM","star","The Wedding Soirée","Main Lawn Area",1]]];
 const tl=document.getElementById("tl"),tb=[document.getElementById("t1"),document.getElementById("t2")];
 const showDay=d=>{tb.forEach((b,k)=>b.setAttribute("aria-selected",k===d));
  tl.innerHTML=DAYS[d].map(([t,ic,n,p,ev,tag])=>`<li class="${ev?"ev":""}"><div class="tm">${esc(t)}</div><div class="ic">${PI[ic]}</div><div class="tx"><b>${esc(n)}</b>${p?`<span>${esc(p)}</span>`:""}${tag?`<br><em>${esc(tag)}</em>`:""}</div></li>`).join("")};
