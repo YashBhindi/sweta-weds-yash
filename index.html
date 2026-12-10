@@ -45,10 +45,13 @@ h2{font:600 clamp(26px,5vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 1
 #cover.open .moonbox{transform:translate(-50%,-50%) scale(1.25)}
 .moon{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fffaf0,#f3e3c2 70%,#e6d2a8);box-shadow:0 0 70px 30px rgba(255,236,190,.28),0 0 200px 60px rgba(255,236,190,.12);display:grid;place-content:center;text-align:center;color:#0f342c;padding:12%}
 .moon small{font:600 clamp(11px,2.8vw,15px) Cinzel,serif;letter-spacing:.08em;color:#2a4a3a}
+.moon .gujv{font:700 clamp(18px,4.8vw,26px) "Noto Serif Gujarati",serif;letter-spacing:0;color:#8a5a1c;margin-bottom:6px}
+.forwho{position:absolute;left:50%;top:calc(6% + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:3;white-space:nowrap;font:600 clamp(12px,3.3vw,15px) Cinzel,serif;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(217,178,90,.7);background:rgba(3,20,15,.55);border-radius:30px;padding:8px 18px;backdrop-filter:blur(4px)}
+.place .pdate{display:block;font-size:.62em;letter-spacing:.1em;color:var(--moon);margin-bottom:4px}
 .moon .nm{font-size:clamp(46px,13vw,78px);line-height:.95;margin:4px 0}
 .moon .amp{font-size:.55em;color:#b8862f}
 .moon .dt{font:600 clamp(11px,2.8vw,14px) Cinzel,serif;color:#2a4a3a;margin-top:6px}
-.place{position:absolute;left:0;right:0;bottom:calc(14% + env(safe-area-inset-bottom,0px));text-align:center;font:600 clamp(22px,5vw,32px) Cinzel,serif;color:var(--gold);letter-spacing:.12em;z-index:3}
+.place{position:absolute;left:0;right:0;bottom:calc(13% + env(safe-area-inset-bottom,0px));text-align:center;font:600 clamp(22px,5vw,32px) Cinzel,serif;color:var(--gold);letter-spacing:.12em;z-index:3}
 #openBtn{position:absolute;left:50%;bottom:calc(5% + env(safe-area-inset-bottom,0px));white-space:nowrap;transform:translateX(-50%);z-index:4;font:600 15px Cinzel,serif;letter-spacing:.1em;color:#0f342c;background:var(--gold);border:0;border-radius:40px;padding:14px 26px;min-height:48px;cursor:pointer;box-shadow:0 0 0 0 rgba(217,178,90,.6);animation:pulse 2s infinite}
 #openBtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes pulse{70%{box-shadow:0 0 0 18px rgba(217,178,90,0)}100%{box-shadow:0 0 0 0 rgba(217,178,90,0)}}
@@ -201,7 +204,7 @@ body{font-size:16px}
 .rule{padding:18px 14px}
 .finale img{width:min(80vw,320px)}
 }
-@media(max-height:700px){.moonbox{width:min(58vw,300px);top:42%}.place{bottom:17%;font-size:22px}#openBtn{bottom:5%}}
+@media(max-height:700px){.moonbox{width:min(58vw,300px);top:42%}.place{bottom:15%;font-size:20px}.forwho{top:3%}#openBtn{bottom:5%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -211,11 +214,11 @@ body{font-size:16px}
   <div class="layer L" id="lL"></div>
   <div class="layer R" id="lR"></div>
   <div class="moonbox"><div class="moon">
-    <small>SHUBH VIVAH</small>
+    <small class="gujv">શુભ વિવાહ</small>
     <div class="nm script">Sweta<br><span class="amp">&amp;</span><br>Yash</div>
-    <div class="dt">28 &amp; 29 JANUARY 2027</div>
   </div></div>
-  <div class="place">SASAN GIR</div>
+  <div class="forwho" id="forwho">Specially for you &amp; your family</div>
+  <div class="place"><span class="pdate">28 &amp; 29 January 2027</span>At SASAN GIR</div>
   <button id="openBtn" type="button">Tap to enter the jungle</button>
 </div>
 
@@ -229,11 +232,11 @@ body{font-size:16px}
   <div class="div"></div>
   <p>With the blessings of the Almighty and our elders, the families of</p>
   <div class="fam">
-    <div class="side"><small>THE BHINDI FAMILY</small><b>Shri Ajaybhai &amp; Smt. Nehaben Bhindi</b><span>parents of the groom</span></div>
+    <div class="side"><small>THE BHINDI FAMILY</small><b>A.Sau. Nehaben &amp; Shri Ajaybhai Bhindi</b><span>parents of the groom</span></div>
     <div class="amp2 script">&amp;</div>
-    <div class="side"><small>THE PALA FAMILY</small><b>Shri Dineshbhai &amp; Smt. Kiranben Pala</b><span>parents of the bride</span></div>
+    <div class="side"><small>THE PALA FAMILY</small><b>A.Sau. Kiranben &amp; Shri Dineshbhai Pala</b><span>parents of the bride</span></div>
   </div>
-  <p style="margin-top:22px">request the honour of your presence at the wedding of their children</p>
+  <p style="margin-top:22px">request the honour of <span id="whoTxt">your presence along with your family</span> at the wedding of their children</p>
   <div class="child">
     <div class="script">Sweta<p>Chi. Sweta Pala</p></div>
     <div class="h script">&amp;</div>
@@ -280,9 +283,9 @@ body{font-size:16px}
       <div><label for="nm">Your name</label><input id="nm" required autocomplete="name"></div>
       <div><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required><small style="display:block;color:var(--soft);font-size:13px;margin-top:4px">Already replied? Use the same number to update your RSVP.</small></div>
       <div><label>Will you join us?</label><div class="choice">
-        <label><input type="radio" name="att" value="yes" checked> Yes, count us in!</label>
+        <label><input type="radio" name="att" value="yes" checked> <span id="yesTxt">Yes, count us in!</span></label>
         <label><input type="radio" name="att" value="no"> Sorry, can't make it</label></div></div>
-      <div id="cntWrap"><label for="ppl">Number of guests</label><div class="stepper"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
+      
       <button class="btn" type="submit">Send my RSVP</button>
       <p id="status" role="status" style="text-align:center;color:var(--gold);margin:4px 0 0"></p>
       <div id="out"><p style="font-size:14px;color:var(--soft);margin:0 0 6px">You can also send this message to us on WhatsApp:</p><p id="msg"></p><div class="row"><a class="btn" id="wa" href="#">Send on WhatsApp</a><button class="btn ghost" type="button" id="cp">Copy message</button></div></div>
@@ -300,8 +303,15 @@ body{font-size:16px}
 
 <script>
 {
+/* invite type from the link: ?for=single | couple | family (default family) */
+const TYPES={
+ single:{k:"single",label:"Single",g:1,tag:"Specially for you",who:"your presence",yes:"Yes, I'll be there!",msg:"I will be there"},
+ couple:{k:"couple",label:"Couple",g:2,tag:"Specially for you both",who:"the presence of you both",yes:"Yes, we'll both be there!",msg:"We both will be there"},
+ family:{k:"family",label:"Family",g:"",tag:"Specially for you & your family",who:"your presence along with your family",yes:"Yes, our family will be there!",msg:"Our family will be there"}};
+const INV=TYPES[(new URLSearchParams(location.search).get("for")||"").toLowerCase()]||TYPES.family;
+document.getElementById("forwho").textContent=INV.tag;document.getElementById("whoTxt").textContent=INV.who;
 const EV=[
- {img:"mandap",n:"Pratham Pher",s:"Where it all begins",t:"28 January · 2:00 PM",k:"day",th:"Rooted in tradition",he:"Your finest kurta or traditional look",her:"A semi-traditional dress or saree",ic:"sun"},
+ {img:"mandap",n:"Pratham Pher",s:"Where it all begins",t:"28 January · 3:00 PM onwards",k:"day",th:"Shades of red & maroon",he:"Your finest kurta or traditional look",her:"A semi-traditional dress or saree",pal:["#b3001b","#8b0000","#7a1f2b","#5c0a1f","#a52a2a","#d4a24c"],ic:"sun"},
  {img:"sangeet",n:"Raas & Radiance",s:"Dandiya night",t:"28 January · 8:30 PM",k:"night",th:"Theme: all that shimmers",he:"Sharp formals, a blazer or dark Jodhpuri",her:"A dreamy gown, choli or western saree",note:"Bring your sparkle & dandiya moves!",pal:["#111111","#1b2a5e","#c0c6d4","#d4b46a","#b76e79","#6d1a36"],ic:"moon"},
  {img:"haldi",n:"The Haldi Hues",s:"A Vrindavan morning",t:"29 January · 10:00 AM",k:"day",th:"Style: Vrindavan pastels",both:"Pastels in many colours, no yellow!",note:"Get ready for surprises & games!",pal:["#a8d5c2","#c7b3e6","#f6c1b0","#a9cbe8","#f4b6c8","#cfe3b4"],ic:"sun"},
  {img:"wedding",n:"The Wedding Soirée",s:"Under the stars",t:"29 January · 9:00 PM",k:"night",th:"Heavy traditional glamour",both:"Your grandest traditional best",note:"Dress like the stars are watching!",ic:"moon"}];
@@ -344,8 +354,8 @@ mb.addEventListener("click",()=>bgm.paused?playM():pauseM());
 let wasOn=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){wasOn=!bgm.paused;bgm.pause();ui(false)}else if(wasOn)playM()});
 document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");playM()});
 
-/* countdown to 28 Jan 2027, 2:00 PM IST */
-const T=Date.UTC(2027,0,28,8,30);
+/* countdown to 28 Jan 2027, 3:00 PM IST */
+const T=Date.UTC(2027,0,28,9,30);
 const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d%=864e5;const h=Math.floor(d/36e5);d%=36e5;
  document.getElementById("cd").textContent=D;document.getElementById("ch").textContent=h;document.getElementById("cm").textContent=Math.floor(d/6e4);document.getElementById("cs").textContent=Math.floor(d%6e4/1e3)};
 tick();setInterval(tick,1000);
@@ -370,10 +380,8 @@ const PAW='<svg viewBox="0 0 48 48"><g fill="#d9b25a"><ellipse cx="24" cy="30" r
 addEventListener("pointerdown",e=>{if(e.target.closest("input,select,button,a,label"))return;const p=document.createElement("div");p.className="paw";p.innerHTML=PAW;p.style.left=(e.clientX-17)+"px";p.style.top=(e.clientY-17)+"px";p.style.transform=`rotate(${Math.random()*40-20}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),1300)});
 
 /* RSVP */
-const f=document.getElementById("f"),ppl=document.getElementById("ppl"),mi=document.getElementById("minus"),pl=document.getElementById("plus");
-let n=2;const upd=()=>{ppl.textContent=n;mi.disabled=n<=1;pl.disabled=n>=4};upd();
-mi.addEventListener("click",()=>{if(n>1){n--;upd()}});pl.addEventListener("click",()=>{if(n<4){n++;upd()}});
-f.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener("change",()=>{document.getElementById("cntWrap").style.display=f.att.value==="yes"?"":"none"}));
+const f=document.getElementById("f");
+document.getElementById("yesTxt").textContent=INV.yes;
 const SHEET_URL="https://script.google.com/macros/s/AKfycbx8sC-seEBmzIOsqrALzIwJvQRH93Ra3lZC5WTEF2UcGExXtMYHoNPszWZ_M5U07udc/exec";
 const st=document.getElementById("status");
 const phEl=document.getElementById("ph");
@@ -382,11 +390,11 @@ f.addEventListener("submit",async e=>{e.preventDefault();const nm=document.getEl
  const dg=phEl.value.replace(/\D/g,"");const phone=dg.length>=10?dg.slice(-10):"";
  if(!phone){st.textContent="Please enter a valid 10-digit mobile number.";phEl.focus();return}
  const yes=f.att.value==="yes";const btn=f.querySelector('button[type=submit]');
- const m=yes?`Namaste! This is ${nm}.\nWe will be there for Sweta & Yash's wedding in Gir, ${n} ${n>1?"guests":"guest"} in total.\nSee you in the wild!`:`Namaste! This is ${nm}.\nSorry, we won't be able to make it to Sweta & Yash's wedding, but our blessings are with you both!`;
+ const m=yes?`Namaste! This is ${nm}.\n${INV.msg} for Sweta & Yash's wedding in Sasan Gir.\nSee you in the wild!`:`Namaste! This is ${nm}.\nSorry, ${INV.k==="single"?"I":"we"} won't be able to make it to Sweta & Yash's wedding, but our blessings are with you both!`;
  document.getElementById("msg").textContent=m;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(m);
  if(SHEET_URL){btn.disabled=true;btn.textContent="Sending...";
-  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:nm,phone:phone,attending:yes?"Yes":"No",guests:yes?String(n):"0"})});
-   st.textContent=yes?`Thank you, ${nm}! Your RSVP for ${n} ${n>1?"guests":"guest"} is saved.`:`Thank you, ${nm}. We will miss you!`;btn.textContent="Update my RSVP";
+  try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:nm,phone:phone,attending:yes?"Yes":"No",guests:yes?String(INV.g):"0",invite:INV.label})});
+   st.textContent=yes?`Thank you, ${nm}! Your RSVP is saved. See you in Gir!`:`Thank you, ${nm}. We will miss you!`;btn.textContent="Update my RSVP";
    try{localStorage.setItem("rsvp-done",JSON.stringify({name:nm,phone:phone}))}catch(err){}btn.disabled=false;}
   catch(err){st.textContent="Could not save right now. Please send it on WhatsApp instead.";btn.disabled=false;btn.textContent="Try again"}}
  document.getElementById("out").style.display="block"});

@@ -8,15 +8,18 @@ function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
-  sh.getRange("A1:E1").setValues([["Last updated", "Name", "Mobile", "Attending", "Guests"]]).setFontWeight("bold");
+  sh.getRange("A1:F1").setValues([["Last updated", "Name", "Mobile", "Attending", "Guests", "Invite"]]).setFontWeight("bold");
   sh.setFrozenRows(1);
   sh.getRange("C:C").setNumberFormat("@");
-  sh.getRange("G1").setValue("Total guests coming").setFontWeight("bold");
-  sh.getRange("H1").setFormula('=SUMIF(D:D,"Yes",E:E)');
-  sh.getRange("G2").setValue("Families coming").setFontWeight("bold");
-  sh.getRange("H2").setFormula('=COUNTIF(D:D,"Yes")');
-  sh.getRange("G3").setValue("Can't make it").setFontWeight("bold");
-  sh.getRange("H3").setFormula('=COUNTIF(D:D,"No")');
+  const totals = [
+    ["Single invites coming", '=COUNTIFS(D:D,"Yes",F:F,"Single")'],
+    ["Couple invites coming", '=COUNTIFS(D:D,"Yes",F:F,"Couple")'],
+    ["Family invites coming", '=COUNTIFS(D:D,"Yes",F:F,"Family")'],
+    ["People confirmed (singles + couples)", '=SUMIF(D:D,"Yes",E:E)'],
+    ["Can't make it", '=COUNTIF(D:D,"No")']];
+  sh.getRange("H1:I5").clearContent();
+  sh.getRange("H1:I5").setValues(totals);
+  sh.getRange("H1:H5").setFontWeight("bold");
 }
 
 function cleanPhone(v) {
@@ -38,14 +41,15 @@ function doPost(e) {
     let guests = parseInt(p.guests, 10);
     if (isNaN(guests) || attending === "No") guests = 0;
     guests = Math.max(0, Math.min(4, guests));
+    const invite = ["Single", "Couple", "Family"].indexOf(p.invite) >= 0 ? p.invite : "";
     if (!name || !phone) return ContentService.createTextOutput("missing name or mobile");
-    const row = [new Date(), name, phone, attending, guests];
+    const row = [new Date(), name, phone, attending, invite === "Family" ? "" : guests, invite];
     const last = sh.getLastRow();
     if (last > 1) {
       const phones = sh.getRange(2, 3, last - 1, 1).getValues();
       for (let i = 0; i < phones.length; i++) {
         if (cleanPhone(phones[i][0]) === phone) {
-          sh.getRange(i + 2, 1, 1, 5).setValues([row]);
+          sh.getRange(i + 2, 1, 1, 6).setValues([row]);
           return ContentService.createTextOutput("updated");
         }
       }
