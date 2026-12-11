@@ -143,7 +143,7 @@ h2{font:600 clamp(26px,5vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 1
 #music.show{display:grid}
 #spbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:calc(max(16px,env(safe-area-inset-right,0px)) + 62px);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:41;max-width:420px;height:80px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translateY(150%);opacity:0;pointer-events:none;transition:transform .5s,opacity .5s}
 #spbar.open{transform:none;opacity:1;pointer-events:auto}
-#spbar iframe{display:block;border:0;border-radius:12px}
+#spbar iframe{display:block;border:0;border-radius:12px;width:100%;height:80px}
 
 #music svg{width:24px;height:24px}
 #music.on .bars i{animation:eq .9s ease-in-out infinite}
@@ -243,7 +243,7 @@ body{font-size:16px}
   <button id="openBtn" type="button">Tap to enter the jungle</button>
 </div>
 
-<div id="spbar" aria-label="Our song on Spotify"><iframe id="spf" title="Toran Bandhavo on Spotify" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<div id="spbar" aria-label="Our song on Spotify"><div id="spf"></div></div>
 <button id="music" type="button" aria-label="Show song player"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <main>
 <section class="band hero">
@@ -397,12 +397,22 @@ const mk=side=>{let s="";for(let li=0;li<4;li++){const inset=330+li*40;for(let k
 document.getElementById("lL").innerHTML=mk(-1);document.getElementById("lR").innerHTML=mk(1);
 const cover=document.getElementById("cover");
 for(let i=0;i<28;i++){const f=document.createElement("div");f.className="fly";f.style.left=rnd()*100+"%";f.style.top=rnd()*100+"%";f.style.animationDelay=(-rnd()*7)+"s";cover.appendChild(f)}
-/* music: "Toran Bandhavo" through Spotify's own player (guests tap play) */
-const SP_URL="https://open.spotify.com/embed/track/6cOmAA2weRUPoF720sutsw?utm_source=generator&theme=0";
-const spbar=document.getElementById("spbar"),spf=document.getElementById("spf"),mb=document.getElementById("music");
-const showBar=v=>{if(v&&!spf.src)spf.src=SP_URL;spbar.classList.toggle("open",v);mb.classList.toggle("on",v);mb.setAttribute("aria-label",v?"Hide song player":"Show song player")};
+/* music: "Toran Bandhavo" through Spotify's own player, started by the tap on the cover */
+const SP_URL="https://open.spotify.com/track/6cOmAA2weRUPoF720sutsw";
+const SP_START=0;   /* seconds into the song where the chosen lines begin */
+const SP_END=0;     /* seconds where they end (0 = play to the end); the section then loops */
+const spbar=document.getElementById("spbar"),mb=document.getElementById("music");let sp=null,want=false;
+const showBar=v=>{spbar.classList.toggle("open",v);mb.classList.toggle("on",v);mb.setAttribute("aria-label",v?"Hide song player":"Show song player")};
+window.onSpotifyIframeApiReady=API=>{API.createController(document.getElementById("spf"),{url:SP_URL,width:"100%",height:80},c=>{
+ sp=c;let full=false,moved=false;
+ c.addListener("ready",()=>{if(SP_START&&!moved){moved=true;c.loadEntity(SP_URL,false,SP_START)}if(want)c.play()});
+ c.addListener("playback_update",e=>{const d=e.data;full=d.duration>40000;
+  if(full&&SP_END&&d.position>=SP_END*1000)c.seek(SP_START);
+  if(full&&!SP_END&&d.duration&&d.position>=d.duration-1500)c.seek(SP_START)})})};
+{const t=document.createElement("script");t.src="https://open.spotify.com/embed/iframe-api/v1";t.async=true;document.head.appendChild(t)}
 mb.addEventListener("click",()=>showBar(!spbar.classList.contains("open")));
-document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");showBar(true)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&sp)sp.pause()});
+document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");showBar(true);want=true;if(sp)sp.play()});
 
 /* countdown to 28 Jan 2027, 3:00 PM IST */
 const T=Date.UTC(2027,0,28,9,30);
