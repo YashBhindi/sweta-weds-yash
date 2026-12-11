@@ -143,6 +143,11 @@ h2{font:600 clamp(26px,5vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 1
 #music.show{display:grid}
 #ytcard{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:41;width:200px;height:200px;border-radius:14px;overflow:visible;background:#000;box-shadow:0 0 0 1px rgba(217,178,90,.6),0 10px 28px rgba(0,0,0,.5);transform:translateY(130%);opacity:0;pointer-events:none;transition:transform .5s,opacity .5s}
 #ytcard.open{transform:none;opacity:1;pointer-events:auto}
+#ytcard.ghost{transform:none;opacity:0;pointer-events:none}
+#music .yt{width:26px;height:19px;transition:transform .3s}
+#music:not(.on) .yt{filter:grayscale(1) brightness(1.6);opacity:.75}
+#music.on .yt{animation:ytb 1.2s ease-in-out infinite}
+@keyframes ytb{50%{transform:scale(1.12)}}
 #ytcard iframe{display:block;width:200px;height:200px;border:0;border-radius:14px}
 #ytclose{position:absolute;top:-14px;right:-14px;z-index:2;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:#06221c;color:var(--gold);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 
@@ -244,8 +249,8 @@ body{font-size:16px}
   <button id="openBtn" type="button">Tap to enter the jungle</button>
 </div>
 
-<div id="ytcard" aria-label="Our song player"><button id="ytclose" type="button" aria-label="Close song player">×</button><div id="ytp"></div></div>
-<button id="music" type="button" aria-label="Show song player"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<div id="ytcard" class="ghost" aria-label="Our song player"><button id="ytclose" type="button" aria-label="Close song player">×</button><div id="ytp"></div></div>
+<button id="music" type="button" aria-label="Play song"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg></button>
 <main>
 <section class="band hero">
   <div class="toran" aria-hidden="true"></div>
@@ -402,16 +407,20 @@ for(let i=0;i<28;i++){const f=document.createElement("div");f.className="fly";f.
 const YT_ID="y7J4KhbZmx4";
 const YT_START=0;   /* seconds where the chosen lines begin */
 const YT_END=0;     /* seconds where they end (0 = to the end of the video); then it loops back */
-const card=document.getElementById("ytcard"),mb=document.getElementById("music");let yp=null,ready=false,want=false,loopT;
-const ui=v=>{card.classList.toggle("open",v);mb.classList.toggle("on",v);mb.setAttribute("aria-label",v?"Hide song player":"Show song player")};
+const card=document.getElementById("ytcard"),mb=document.getElementById("music");let yp=null,ready=false,want=false,playing=false,loopT,helpT;
+const ui=()=>{mb.classList.toggle("on",playing);mb.setAttribute("aria-label",playing?"Pause song":"Play song")};
+/* the player stays hidden while the song plays; it only shows if the phone needs a tap on it to start */
+const hideCard=()=>{card.classList.remove("open");card.classList.add("ghost")};
+const askTap=()=>{if(want&&!playing){card.classList.remove("ghost");card.classList.add("open")}};
 window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player("ytp",{width:200,height:200,videoId:YT_ID,playerVars:{start:YT_START,playsinline:1,rel:0,controls:1},events:{
- onReady:()=>{ready=true;if(want)yp.playVideo()},
- onStateChange:ev=>{clearInterval(loopT);if(ev.data===0){yp.seekTo(YT_START,true);yp.playVideo()}
+ onReady:()=>{ready=true;if(want){yp.playVideo();clearTimeout(helpT);helpT=setTimeout(askTap,2500)}},
+ onStateChange:ev=>{clearInterval(loopT);playing=ev.data===1||ev.data===3;ui();if(ev.data===1)hideCard();
+  if(ev.data===0){yp.seekTo(YT_START,true);yp.playVideo()}
   if(ev.data===1&&YT_END)loopT=setInterval(()=>{if(yp.getCurrentTime()>=YT_END){yp.seekTo(YT_START,true)}},500)}}})};
 {const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)}
-const startSong=()=>{want=true;ui(true);if(ready)yp.playVideo()};
-const stopSong=()=>{want=false;if(ready)yp.pauseVideo();ui(false)};
-mb.addEventListener("click",()=>card.classList.contains("open")?stopSong():startSong());
+const startSong=()=>{want=true;hideCard();if(ready){yp.playVideo();clearTimeout(helpT);helpT=setTimeout(askTap,2500)}};
+const stopSong=()=>{want=false;clearTimeout(helpT);if(ready)yp.pauseVideo();hideCard()};
+mb.addEventListener("click",()=>playing?stopSong():startSong());
 document.getElementById("ytclose").addEventListener("click",stopSong);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&ready)yp.pauseVideo()});
 document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");startSong()});
