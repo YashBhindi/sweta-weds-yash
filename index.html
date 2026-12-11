@@ -141,6 +141,9 @@ h2{font:600 clamp(26px,5vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 1
 @keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(300px) rotate(300deg)}}
 #music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(6,34,28,.85);color:var(--gold);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 #music.show{display:grid}
+#spbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:calc(max(16px,env(safe-area-inset-right,0px)) + 62px);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:41;max-width:420px;height:80px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translateY(150%);opacity:0;pointer-events:none;transition:transform .5s,opacity .5s}
+#spbar.open{transform:none;opacity:1;pointer-events:auto}
+#spbar iframe{display:block;border:0;border-radius:12px}
 
 #music svg{width:24px;height:24px}
 #music.on .bars i{animation:eq .9s ease-in-out infinite}
@@ -240,8 +243,8 @@ body{font-size:16px}
   <button id="openBtn" type="button">Tap to enter the jungle</button>
 </div>
 
-<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
-<button id="music" type="button" aria-label="Play our song"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<div id="spbar" aria-label="Our song on Spotify"><iframe id="spf" title="Toran Bandhavo on Spotify" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<button id="music" type="button" aria-label="Show song player"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <main>
 <section class="band hero">
   <div class="toran" aria-hidden="true"></div>
@@ -394,15 +397,12 @@ const mk=side=>{let s="";for(let li=0;li<4;li++){const inset=330+li*40;for(let k
 document.getElementById("lL").innerHTML=mk(-1);document.getElementById("lR").innerHTML=mk(1);
 const cover=document.getElementById("cover");
 for(let i=0;i<28;i++){const f=document.createElement("div");f.className="fly";f.style.left=rnd()*100+"%";f.style.top=rnd()*100+"%";f.style.animationDelay=(-rnd()*7)+"s";cover.appendChild(f)}
-/* music: "Golden Era Bollywood Love Song" by RahulSapkal, Pixabay Content License */
-const bgm=document.getElementById("bgm"),mb=document.getElementById("music");bgm.volume=0;
-const ui=on=>{mb.classList.toggle("on",on);mb.setAttribute("aria-label",on?"Pause music":"Play music")};
-let fadeT;const fadeTo=(v,ms,done)=>{clearInterval(fadeT);const s=bgm.volume,st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);bgm.volume=s+(v-s)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)};
-const playM=()=>{bgm.play().then(()=>{ui(true);fadeTo(.55,1500)}).catch(()=>ui(false))};
-const pauseM=()=>fadeTo(0,500,()=>{bgm.pause();ui(false)});
-mb.addEventListener("click",()=>bgm.paused?playM():pauseM());
-let wasOn=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){wasOn=!bgm.paused;bgm.pause();ui(false)}else if(wasOn)playM()});
-document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");playM()});
+/* music: "Toran Bandhavo" through Spotify's own player (guests tap play) */
+const SP_URL="https://open.spotify.com/embed/track/6cOmAA2weRUPoF720sutsw?utm_source=generator&theme=0";
+const spbar=document.getElementById("spbar"),spf=document.getElementById("spf"),mb=document.getElementById("music");
+const showBar=v=>{if(v&&!spf.src)spf.src=SP_URL;spbar.classList.toggle("open",v);mb.classList.toggle("on",v);mb.setAttribute("aria-label",v?"Hide song player":"Show song player")};
+mb.addEventListener("click",()=>showBar(!spbar.classList.contains("open")));
+document.getElementById("openBtn").addEventListener("click",()=>{cover.classList.add("open");document.body.classList.remove("locked");window.scrollTo(0,0);mb.classList.add("show");showBar(true)});
 
 /* countdown to 28 Jan 2027, 3:00 PM IST */
 const T=Date.UTC(2027,0,28,9,30);
