@@ -94,16 +94,48 @@ input:checked+span{text-decoration:line-through;color:#6b7a72}
 <label><input type="checkbox"><span>Viday vidhi items ready</span></label>
 <label><input type="checkbox"><span>After-marriage vidhi items ready</span></label>
 </section>
-<p class="n">Ticks are saved only on your own phone or computer.</p>
+<p class="n" id="st" role="status"></p>
 </main>
 <script>
-const key='decoration-checklist';let done={};
-try{done=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+// Web app URL from apps-script/Decoration.gs. While empty, ticks stay on this device only.
+const SYNC_URL="";
+const KEY='decoration-checklist',PKEY=KEY+'-pending';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const done=load(KEY),pending=load(PKEY),boxes={},st=document.getElementById('st');
+let busy=false,again=false,first=true;
 document.querySelectorAll('section').forEach(s=>s.querySelectorAll('label').forEach(l=>{
   const c=l.firstElementChild,id=s.querySelector('h2').textContent+'|'+l.textContent;
-  c.checked=!!done[id];
-  c.onchange=()=>{done[id]=c.checked;try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}};
+  boxes[id]=c;c.checked=!!done[id];
+  c.onchange=()=>{done[id]=c.checked;save(KEY,done);if(SYNC_URL){pending[id]=c.checked;save(PKEY,pending);sync()}};
 }));
+async function sync(){
+  if(!SYNC_URL)return;
+  if(busy){again=true;return}
+  busy=true;
+  const sent={...pending},has=Object.keys(sent).length;
+  try{
+    const r=await fetch(SYNC_URL,has?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({changes:sent})}:{cache:'no-store'});
+    const j=await r.json();
+    if(!j.ok)throw 0;
+    for(const id in sent)if(pending[id]===sent[id])delete pending[id];
+    for(const id in boxes){
+      if(id in pending)continue;
+      if(id in j.done){done[id]=j.done[id];boxes[id].checked=done[id]}
+      else if(first&&done[id]){pending[id]=true;again=true}
+    }
+    first=false;save(KEY,done);save(PKEY,pending);
+    st.textContent='Shared list: ticks show up for everyone within a few seconds.';
+  }catch(e){st.textContent='Could not reach the shared list. Your ticks are kept here and will be sent when you are back online.'}
+  busy=false;
+  if(again){again=false;sync()}
+}
+if(SYNC_URL){
+  st.textContent='Loading the shared list…';sync();
+  setInterval(()=>{if(!document.hidden)sync()},8000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+  addEventListener('online',sync);
+}else st.textContent='Ticks are saved only on your own phone or computer.';
 </script>
 </body>
 </html>
